@@ -483,7 +483,7 @@ interface LayoutDocumentData {
  */
 export type LayoutDocument<Lang extends string = string> = prismic.PrismicDocumentWithoutUID<Simplify<LayoutDocumentData>, "layout", Lang>;
 
-type PageDocumentDataSlicesSlice = HeroSlice | FeaturedProfileSlice | InitiativeFeatureSlice | FeatureGridSlice | ImpactOverviewSlice | FoundationOverviewSlice | VisionMissionSlice | ContactInquirySlice | PillarFeatureSlice | TrustMembersSlice
+type PageDocumentDataSlicesSlice = HeroSlice | FeaturedProfileSlice | InitiativeFeatureSlice | FeatureGridSlice | ImpactOverviewSlice | FoundationOverviewSlice | VisionMissionSlice | ContactInquirySlice | PillarFeatureSlice | TrustMembersSlice | MediaGallerySlice
 
 /**
  * Content for Page documents
@@ -1425,6 +1425,134 @@ type InitiativeFeatureSliceVariation = InitiativeFeatureSliceDefault
 export type InitiativeFeatureSlice = prismic.SharedSlice<"initiative_feature", InitiativeFeatureSliceVariation>;
 
 /**
+ * Item in *Media Gallery → Default → Primary → Photos and videos*
+ */
+export interface MediaGallerySliceDefaultPrimaryMediaItem {
+	/**
+	 * Image (or video cover) field in *Media Gallery → Default → Primary → Photos and videos*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: media_gallery.default.primary.media[].image
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	image: prismic.ImageField<never>;
+	
+	/**
+	 * Video (upload MP4 or paste YouTube link) field in *Media Gallery → Default → Primary → Photos and videos*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: media_gallery.default.primary.media[].video
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	video: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+	
+	/**
+	 * Caption field in *Media Gallery → Default → Primary → Photos and videos*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: media_gallery.default.primary.media[].caption
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	caption: prismic.KeyTextField;
+}
+
+/**
+ * Primary content in *Media Gallery → Default → Primary*
+ */
+export interface MediaGallerySliceDefaultPrimary {
+	/**
+	 * Anchor ID field in *Media Gallery → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: media_gallery.default.primary.anchor_id
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	anchor_id: prismic.KeyTextField;
+	
+	/**
+	 * Title field in *Media Gallery → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: media_gallery.default.primary.title
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	title: prismic.RichTextField;
+	
+	/**
+	 * Description field in *Media Gallery → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: media_gallery.default.primary.description
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	description: prismic.RichTextField;
+	
+	/**
+	 * Photos and videos field in *Media Gallery → Default → Primary*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: media_gallery.default.primary.media[]
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	media: prismic.GroupField<Simplify<MediaGallerySliceDefaultPrimaryMediaItem>>;
+}
+
+/**
+ * Default variation for Media Gallery Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type MediaGallerySliceDefault = prismic.SharedSliceVariation<"default", Simplify<MediaGallerySliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *Media Gallery*
+ */
+type MediaGallerySliceVariation = MediaGallerySliceDefault
+
+/**
+ * Media Gallery Shared Slice
+ *
+ * - **API ID**: `media_gallery`
+ * - **Description**: Grid of photos and videos
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type MediaGallerySlice = prismic.SharedSlice<"media_gallery", MediaGallerySliceVariation>;
+
+/**
+ * Item in *Pillar Feature → Default → Primary → Slider images and videos*
+ */
+export interface PillarFeatureSliceDefaultPrimaryGalleryItem {
+	/**
+	 * Image (or video cover) field in *Pillar Feature → Default → Primary → Slider images and videos*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: pillar_feature.default.primary.gallery[].image
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	image: prismic.ImageField<never>;
+	
+	/**
+	 * Video (upload MP4 or paste YouTube link) field in *Pillar Feature → Default → Primary → Slider images and videos*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: pillar_feature.default.primary.gallery[].video
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	video: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+}
+
+/**
  * Item in *Pillar Feature → Default → Primary → Statistics*
  */
 export interface PillarFeatureSliceDefaultPrimaryStatisticsItem {
@@ -1537,6 +1665,16 @@ export interface PillarFeatureSliceDefaultPrimary {
 	 * - **Documentation**: https://prismic.io/docs/fields/image
 	 */
 	additional_image: prismic.ImageField<never>;
+	
+	/**
+	 * Slider images and videos field in *Pillar Feature → Default → Primary*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: pillar_feature.default.primary.gallery[]
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	gallery: prismic.GroupField<Simplify<PillarFeatureSliceDefaultPrimaryGalleryItem>>;
 	
 	/**
 	 * Image caption field in *Pillar Feature → Default → Primary*
@@ -2005,7 +2143,13 @@ declare module "@prismicio/client" {
 			InitiativeFeatureSliceDefaultPrimary,
 			InitiativeFeatureSliceVariation,
 			InitiativeFeatureSliceDefault,
+			MediaGallerySlice,
+			MediaGallerySliceDefaultPrimaryMediaItem,
+			MediaGallerySliceDefaultPrimary,
+			MediaGallerySliceVariation,
+			MediaGallerySliceDefault,
 			PillarFeatureSlice,
+			PillarFeatureSliceDefaultPrimaryGalleryItem,
 			PillarFeatureSliceDefaultPrimaryStatisticsItem,
 			PillarFeatureSliceDefaultPrimaryDonationsItem,
 			PillarFeatureSliceDefaultPrimary,

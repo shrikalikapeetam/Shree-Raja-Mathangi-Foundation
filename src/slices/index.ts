@@ -7,6 +7,7 @@ import FoundationOverview from "./FoundationOverview";
 import Hero from "./Hero";
 import ImpactOverview from "./ImpactOverview";
 import InitiativeFeature from "./InitiativeFeature";
+import MediaGallery from "./MediaGallery";
 import PillarFeature from "./PillarFeature";
 import TrustMembers from "./TrustMembers";
 import VisionMission from "./VisionMission";
@@ -19,6 +20,7 @@ export const components = {
 	hero: Hero,
 	impact_overview: ImpactOverview,
 	initiative_feature: InitiativeFeature,
+	media_gallery: MediaGallery,
 	pillar_feature: PillarFeature,
 	trust_members: TrustMembers,
 	vision_mission: VisionMission

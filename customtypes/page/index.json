@@ -41,6 +41,9 @@
             },
             "trust_members": {
               "type": "SharedSlice"
+            },
+            "media_gallery": {
+              "type": "SharedSlice"
             }
           }
         },

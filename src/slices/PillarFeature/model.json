@@ -49,6 +49,27 @@
           },
           "type": "Image"
         },
+        "gallery": {
+          "type": "Group",
+          "config": {
+            "label": "Slider images and videos",
+            "fields": {
+              "image": {
+                "type": "Image",
+                "config": {
+                  "label": "Image (or video cover)"
+                }
+              },
+              "video": {
+                "type": "Link",
+                "config": {
+                  "label": "Video (upload MP4 or paste YouTube link)",
+                  "select": null
+                }
+              }
+            }
+          }
+        },
         "image_caption": {
           "config": {
             "label": "Image caption"

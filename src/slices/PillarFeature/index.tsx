@@ -1,7 +1,8 @@
 import AnimatedSection from "@/components/AnimatedSection";
+import MediaSlider from "@/components/MediaSlider";
+import PrismicMedia, { hasMedia } from "@/components/PrismicMedia";
 import SectionOrnament from "@/components/SectionOrnament";
 import { asLinkAttrs, isFilled, type Content } from "@prismicio/client";
-import { PrismicNextImage } from "@prismicio/next";
 import { PrismicRichText, type SliceComponentProps } from "@prismicio/react";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
@@ -19,9 +20,12 @@ export default function PillarFeature({
   slice,
 }: SliceComponentProps<Content.PillarFeatureSlice>) {
   const primary = slice.primary;
-  const images = [primary.featured_image, primary.additional_image].filter(
-    isFilled.image,
-  );
+  // Content saved before the gallery field existed has no `gallery` value.
+  const media = [
+    { image: primary.featured_image },
+    { image: primary.additional_image },
+    ...(primary.gallery ?? []),
+  ].filter(hasMedia);
   const statistics = primary.statistics.filter(
     (item) => item.value || item.label,
   );
@@ -44,6 +48,19 @@ export default function PillarFeature({
       <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
     </Link>
   );
+
+  const slides = media.map((item, index) => (
+    <div
+      key={index}
+      className="slice-image relative aspect-[3/2] overflow-hidden rounded-xl bg-legacy-surface md:rounded-2xl"
+    >
+      <PrismicMedia
+        {...item}
+        title={primary.pillar_name || "Project"}
+        sizes="(min-width: 1280px) 588px, (min-width: 768px) calc((100vw - 80px) / 2), (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)"
+      />
+    </div>
+  ));
 
   return (
     <AnimatedSection
@@ -75,29 +92,18 @@ export default function PillarFeature({
         <div
           className={cn(
             "grid items-start gap-6 sm:gap-7 md:gap-8 lg:gap-9 xl:gap-10",
-            images.length > 0 && "md:grid-cols-2",
+            slides.length > 0 && "md:grid-cols-2",
           )}
         >
-          {images.length > 0 && (
+          {slides.length > 0 && (
             <figure data-reveal={primary.image_on_right ? "right" : "left"} className={cn(primary.image_on_right && "md:order-2")}>
-              {images.map((field, index) => (
-                <div
-                  key={index}
-                  className="slice-image relative aspect-[3/2] overflow-hidden rounded-xl bg-legacy-surface md:rounded-2xl"
-                >
-                  <PrismicNextImage
-                    field={{
-                      ...field,
-                      alt: field.alt || primary.pillar_name || "",
-                    }}
-                    fallbackAlt=""
-                    imgixParams={{ q: 40 }}
-                    fill
-                    sizes="(min-width: 1280px) 588px, (min-width: 768px) calc((100vw - 80px) / 2), (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)"
-                    className="object-cover"
-                  />
-                </div>
-              ))}
+              {slides.length > 1 ? (
+                <MediaSlider label={primary.pillar_name || "Project"}>
+                  {slides}
+                </MediaSlider>
+              ) : (
+                slides
+              )}
             </figure>
           )}
           <div data-reveal={primary.image_on_right ? "left" : "right"} className="flex flex-col gap-4 sm:gap-5 md:gap-6 lg:gap-7 xl:gap-8">

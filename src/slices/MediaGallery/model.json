@@ -1,0 +1,68 @@
+{
+  "id": "media_gallery",
+  "type": "SharedSlice",
+  "name": "Media Gallery",
+  "description": "Grid of photos and videos",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "docURL": "",
+      "version": "initial",
+      "description": "Default",
+      "imageUrl": "",
+      "primary": {
+        "anchor_id": {
+          "type": "Text",
+          "config": {
+            "label": "Anchor ID",
+            "placeholder": ""
+          }
+        },
+        "title": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Title",
+            "single": "heading2"
+          }
+        },
+        "description": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Description",
+            "multi": "paragraph,strong,em,hyperlink"
+          }
+        },
+        "media": {
+          "type": "Group",
+          "config": {
+            "label": "Photos and videos",
+            "fields": {
+              "image": {
+                "type": "Image",
+                "config": {
+                  "label": "Image (or video cover)"
+                }
+              },
+              "video": {
+                "type": "Link",
+                "config": {
+                  "label": "Video (upload MP4 or paste YouTube link)",
+                  "select": null
+                }
+              },
+              "caption": {
+                "type": "Text",
+                "config": {
+                  "label": "Caption",
+                  "placeholder": ""
+                }
+              }
+            }
+          }
+        }
+      },
+      "items": {}
+    }
+  ]
+}
